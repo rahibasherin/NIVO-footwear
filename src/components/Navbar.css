@@ -1,0 +1,286 @@
+/* Navbar */
+
+.navbar {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background-color: rgb(0, 0, 0);
+  box-shadow: 0 2px 10px rgba(64, 59, 59, 0.05);
+  box-sizing: border-box;
+
+  /* Fixed Navbar */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0 7%;
+}
+
+/* Logo */
+
+.logo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #dcdedc;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #d1b4a1;
+}
+
+/* Navigation Links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #4f7046;
+}
+
+/* Active Link */
+
+.nav-links a.active {
+  color: #4f7046;
+}
+
+/* New Badge */
+
+.new-badge {
+  background: #666060;
+  color: white;
+  font-size: 9px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  margin-left: 5px;
+}
+
+/* Offers */
+
+.nav-links .offer-link {
+  color: #cf5b57;
+}
+
+/* Icons */
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.nav-icons svg {
+  transition: 0.3s;
+}
+
+.nav-icons svg:hover {
+  color: #4f7046;
+}
+
+/* Cart Icon */
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-icon span {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  background: #a36841;
+  color: white;
+  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    padding: 0 3%;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .nav-icons {
+    gap: 12px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .navbar {
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+  }
+
+}
+/* Shop Dropdown */
+/* Shop Dropdown */
+
+.shop-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 80px;
+}
+
+.shop-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+/* Dropdown Box */
+
+.dropdown-menu {
+  position: absolute;
+  top: 68px;
+  left: -20px;
+  width: 190px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #eeeeee;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 2000;
+}
+
+/* Dropdown Links */
+
+.dropdown-menu a {
+  display: block;
+  color: #333333 !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 13px 15px;
+  border-radius: 5px;
+  transition: all 0.25s ease;
+}
+
+/* Hover Effect */
+
+.dropdown-menu a:hover {
+  background-color: #c4bfbf;
+  color: #4f7046 !important;
+  padding-left: 20px;
+}
+
+/* Show Dropdown */
+
+.shop-dropdown:hover .dropdown-menu,
+.shop-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Navbar Search Box */
+
+.navbar-search {
+  position: absolute;
+  top: 80px;
+  right: 7%;
+  width: 450px;
+  height: 55px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 5px;
+  z-index: 2000;
+}
+
+.navbar-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  min-width: 0;
+}
+
+.navbar-search button {
+  background: #1c4e28;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.navbar-search button:hover {
+  background: #4f7046;
+}
+
+.close-search {
+  cursor: pointer;
+  color: #555;
+}
+
+.close-search:hover {
+  color: #cf5b57;
+}
+
+@media (max-width: 650px) {
+  .navbar-search {
+    top: 100%;
+    right: 3%;
+    width: 94%;
+    box-sizing: border-box;
+  }
+}
